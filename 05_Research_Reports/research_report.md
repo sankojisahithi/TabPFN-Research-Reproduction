@@ -1,289 +1,416 @@
-# TabPFN v2: Research Reproduction and Independent Experimental Evaluation
+# Research Report
+# Evaluation of TabPFN v2 Through Paper-Aligned and Independent Classification Experiments
 
-## Abstract
+**Author:** Sahithi Sankoji  
+**Program:** B.Tech – Computer Science and Engineering (Artificial Intelligence and Machine Learning)  
+**Project Type:** Research Study and Experimental Evaluation
 
-Tabular data classification is an important task in machine learning. Traditional machine learning algorithms often require task-specific training and parameter optimization. Tabular foundation models provide an alternative approach by leveraging pretrained models for predictions on tabular datasets.
+---
 
-This project investigates TabPFN v2 through an original reproduction experiment and an independent experiment. The original reproduction uses the Blood Transfusion Service Center dataset, while the independent experiment uses the Online Shoppers Purchasing Intention dataset.
+# Abstract
 
-TabPFN v2 is evaluated against Logistic Regression and Random Forest using multiple classification metrics. The experiments investigate predictive performance, minority-class detection, classification threshold behaviour, and consistency across repeated experiments.
+Tabular data classification is an important task in machine learning. Traditional algorithms such as Logistic Regression and Random Forest are commonly used for classification, while foundation models such as TabPFN introduce an alternative approach to learning from tabular datasets.
 
-The results demonstrate the potential of TabPFN v2 for tabular classification while highlighting the importance of dataset characteristics and evaluation protocols.
+This project investigates the classification performance of TabPFN v2 through two experimental studies. The first is a paper-aligned experiment based on selected aspects of the original TabPFN research methodology, using the Blood Transfusion Service Center dataset. The second is an independent experiment using the Online Shoppers Purchasing Intention dataset.
 
-## 1. Introduction
+In both experiments, TabPFN v2 is evaluated against Logistic Regression and Random Forest using classification metrics including accuracy, balanced accuracy, precision, recall, F1-score, ROC-AUC and Average Precision.
 
-Tabular data is widely used in areas such as healthcare, finance, business, and scientific research. Classification algorithms are commonly applied to identify patterns and predict outcomes from structured datasets.
+The paper-aligned experiment evaluates model performance across ten experimental seeds. The independent experiment uses three training-sample experiments with a fixed outer test split.
 
-Traditional machine learning models such as Logistic Regression and Random Forest are widely used for these tasks. However, their performance can depend on dataset characteristics, preprocessing, and parameter selection.
+The results show that TabPFN v2 achieved competitive performance in both experimental settings. However, the best-performing model varied depending on the evaluation metric. The study also examines prediction errors, probability distributions, experimental variability and methodological limitations.
 
-TabPFN is a tabular foundation model designed to make predictions on tabular datasets using knowledge learned during pretraining.
+**Keywords:** TabPFN v2, Tabular Foundation Models, Machine Learning, Classification, Model Evaluation, Experimental Reproduction.
 
-This project studies the performance of TabPFN v2 through two experiments:
+---
 
-- Original reproduction experiment.
-- Independent experiment using a different dataset.
+# 1. Introduction
 
-The study also compares TabPFN v2 with traditional machine learning algorithms.
+Machine learning algorithms are widely used to identify patterns and make predictions from structured datasets.
 
-## 2. Research Objectives
+Traditional machine learning methods such as Logistic Regression and Random Forest have been extensively applied to tabular classification problems.
 
-The main objectives are:
+Recently, foundation models for tabular data have introduced new approaches to classification. TabPFN is one such model, designed to perform classification on tabular datasets using a pretrained transformer-based architecture.
 
-1. Study the TabPFN research paper and understand its methodology.
-2. Reproduce an experimental evaluation using a tabular classification dataset.
-3. Compare TabPFN v2 with Logistic Regression and Random Forest.
-4. Conduct an independent experiment using another dataset.
-5. Evaluate classification performance using multiple metrics.
-6. Investigate the effect of classification thresholds on minority-class detection.
-7. Examine model consistency through repeated experiments.
-8. Identify limitations and possible future improvements.
+The objective of this project is to investigate the performance of TabPFN v2 and understand how it compares with traditional machine learning algorithms under different experimental settings.
 
-## 3. Literature and Research Background
+The study consists of two experiments:
 
-The project is based on the research paper:
+1. A paper-aligned experiment based on selected methodology from the original TabPFN research.
+2. An independent experiment conducted using a separate classification dataset.
 
-**Accurate predictions on small data with a tabular foundation model**, published in Nature (2025).
+The experiments are analyzed separately because they use different datasets and evaluation configurations.
 
-The research introduces TabPFN as a foundation-model approach for tabular prediction.
+## 1.1 Problem Statement
 
-The original paper provides the research motivation and experimental background for this project. The implementation and evaluation conducted here are independent experimental reproductions and extensions, rather than an exact replication of every experiment in the paper.
+The performance of machine learning models can vary depending on dataset characteristics, class distribution, training configuration and evaluation methodology.
 
-## 4. Experimental Setup
+Therefore, evaluating a model using accuracy alone may not provide a complete understanding of its classification behavior.
 
-### 4.1 Tools and Technologies
+This project investigates how TabPFN v2 performs across multiple classification metrics and compares its results with Logistic Regression and Random Forest.
 
-The following technologies were used:
+## 1.2 Research Objectives
 
-- Python
-- Jupyter Notebook
-- Pandas
-- NumPy
-- Scikit-learn
-- Matplotlib
-- OpenML
+- Study the original TabPFN research.
+- Implement an experiment using selected aspects of the original research methodology.
+- Conduct an independent classification experiment using another dataset.
+- Compare TabPFN v2 with traditional machine learning algorithms.
+- Evaluate classification performance using multiple metrics.
+- Examine model performance variation across repeated experiments.
+- Analyze prediction errors and probability distributions.
+- Identify experimental limitations and possible future improvements.
+
+---
+
+# 2. Background and Related Research
+
+## 2.1 TabPFN
+
+TabPFN is a transformer-based foundation model designed for tabular classification.
+
+Unlike conventional machine learning algorithms that are trained separately for each dataset, TabPFN uses a pretrained model that performs predictions on new tabular datasets through in-context learning.
+
+The original research demonstrated the potential of transformer-based models for small tabular classification problems.
+
+## 2.2 Traditional Machine Learning Models
+
+### Logistic Regression
+
+Logistic Regression is a supervised classification algorithm that estimates the probability of a class using a logistic function.
+
+It is commonly used as a baseline model for binary classification.
+
+### Random Forest
+
+Random Forest is an ensemble learning algorithm that combines predictions from multiple decision trees.
+
+It can capture nonlinear relationships and interactions between input features.
+
+### TabPFN v2
+
+TabPFN v2 is the foundation model evaluated in this project.
+
+The study investigates its classification performance in comparison with Logistic Regression and Random Forest.
+
+---
+
+# 3. Experimental Design
+
+The project consists of two separate experimental components.
+
+## 3.1 Paper-Aligned Experiment
+
+The first experiment uses the Blood Transfusion Service Center dataset.
+
+The experiment follows selected aspects of the methodology described in the original TabPFN research.
+
+The three evaluated models are:
+
 - TabPFN v2
+- Logistic Regression
+- Random Forest
 
-### 4.2 Evaluation Metrics
+The models are evaluated across ten experimental seeds, from 42 to 51.
 
-The models were evaluated using:
+The experiment records model performance and prediction-level results for further analysis.
 
-- Accuracy
-- Balanced Accuracy
-- Precision
-- Recall
-- F1-score
-- ROC-AUC
-- Average Precision (where available)
+**Scope clarification:** This experiment is a paper-aligned methodological adaptation. It does not reproduce every experiment, dataset or result from the original TabPFN paper.
 
-These metrics provide different perspectives on classification performance, particularly when datasets contain imbalanced classes.
+## 3.2 Independent Experiment
 
-## 5. Original Reproduction Experiment
+The second experiment uses the Online Shoppers Purchasing Intention dataset from the UCI Machine Learning Repository.
 
-### 5.1 Dataset Description
+Dataset characteristics:
 
-The original reproduction experiment uses the Blood Transfusion Service Center dataset obtained from OpenML.
+| Property | Description |
+|---|---|
+| Dataset | Online Shoppers Purchasing Intention |
+| Source | UCI Machine Learning Repository |
+| Dataset ID | 468 |
+| Total records | 12,330 |
+| Input features | 17 |
+| Target variable | Revenue |
+| Task | Binary classification |
 
-Dataset details:
+The target variable indicates whether a browsing session resulted in a purchase.
 
-- Dataset name: Blood Transfusion Service Center
-- OpenML dataset ID: 1464
-- Number of samples: 748
-- Number of features: 4
-- Number of classes: 2
+The experiment compares TabPFN v2, Logistic Regression and Random Forest.
 
-Class distribution:
+To manage computational requirements, the training data is restricted through an additional sampling procedure.
 
-- Class 1: 570 samples
-- Class 2: 178 samples
+Three training-sample experiments are conducted using seeds 42, 21 and 7.
 
-The dataset is imbalanced, making minority-class evaluation particularly important.
+The same outer test split is used across these experiments, while the selected training samples vary.
 
-### 5.2 Experimental Methodology
+## 3.3 Experimental Comparison
 
-The experiment uses the OpenML task ID 359955 with 10-fold cross-validation.
+| Component | Paper-Aligned Experiment | Independent Experiment |
+|---|---|---|
+| Dataset | Blood Transfusion Service Center | Online Shoppers Purchasing Intention |
+| Models | 3 | 3 |
+| Experimental repetitions | 10 seeds | 3 training-sample experiments |
+| Evaluation | Classification metrics | Classification metrics |
+| Prediction analysis | Aggregated predictions | Model comparison and repeated results |
 
-TabPFN v2 was loaded using the pretrained checkpoint. The experiment was conducted on CPU with four estimators.
+---
 
-The baseline models were:
+# 4. Data and Preprocessing
 
-1. Logistic Regression
-2. Random Forest
+## 4.1 Blood Transfusion Service Center
 
-All three models were evaluated using classification metrics.
+The Blood Transfusion Service Center dataset is used for the paper-aligned experiment.
 
-**Protocol note:** This experiment uses an independently selected OpenML 10-fold cross-validation task. It does not exactly reproduce the original paper's described protocol of ten evaluation repetitions with 90/10 train-test splits.
+It represents a binary classification problem involving blood donation-related records.
 
-### 5.3 TabPFN v2 Results
+The dataset is used to evaluate the three selected classification models under the implemented experimental configuration.
 
-| Metric | Score |
-|---|---:|
-| Accuracy | 78.74% |
-| Balanced Accuracy | 61.32% |
-| Mean ROC-AUC | 76.21% |
+## 4.2 Online Shoppers Purchasing Intention
 
-### 5.4 Class-wise Performance
+The Online Shoppers dataset contains information about website browsing sessions and whether visitors completed a purchase.
 
-| Class | Precision | Recall | F1-score |
-|---|---:|---:|---:|
-| Class 1 | 80.81% | 94.56% | 87.15% |
-| Class 2 | 61.73% | 28.09% | 38.61% |
+The dataset includes numerical and categorical input features.
 
-The results indicate that TabPFN identifies Class 1 more effectively than Class 2.
+Exploratory analysis identified:
 
-The low recall for Class 2 highlights the difficulty of detecting minority-class samples.
+- 12,330 records.
+- 17 input features.
+- No missing values.
+- 125 duplicate records.
+- An imbalanced target distribution, with approximately 84.53% non-purchase sessions and 15.47% purchase sessions.
 
-### 5.5 Baseline Model Comparison
+The dataset was examined to understand its structure, feature types, class distribution and potential patterns before model evaluation.
 
-| Model | Accuracy | Balanced Accuracy | ROC-AUC | Class 2 Recall |
+## 4.3 Feature Processing
+
+The independent experiment uses separate preprocessing approaches for numerical and categorical features in the traditional machine learning pipelines.
+
+- Numerical features are processed using StandardScaler.
+- Categorical features are processed using OneHotEncoder.
+- Logistic Regression and Random Forest are evaluated using the preprocessing pipeline.
+
+TabPFN v2 receives the categorical feature information through its categorical feature configuration.
+
+---
+
+# 5. Evaluation Metrics
+
+Multiple classification metrics are used to examine model performance.
+
+## 5.1 Accuracy
+
+Measures the proportion of correctly classified observations among all observations.
+
+## 5.2 Balanced Accuracy
+
+Calculates the average recall across the classes and is useful when the target distribution is imbalanced.
+
+## 5.3 Precision
+
+Measures how many predicted positive cases are actually positive.
+
+## 5.4 Recall
+
+Measures how many actual positive cases are correctly identified.
+
+## 5.5 F1-score
+
+Combines precision and recall using their harmonic mean.
+
+## 5.6 ROC-AUC
+
+Measures the ability of a model to distinguish between positive and negative classes across classification thresholds.
+
+## 5.7 Average Precision
+
+Summarizes the precision-recall curve and is useful for examining performance on imbalanced classification tasks.
+
+---
+
+# 6. Results: Paper-Aligned Experiment
+
+The paper-aligned experiment evaluates three models across ten experimental seeds.
+
+The following table presents the mean evaluation metrics.
+
+| Model | Accuracy | Balanced Accuracy | Precision | Recall | F1-score | ROC-AUC | Average Precision |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Logistic Regression | 0.7800 | 0.5569 | 0.7867 | 0.1278 | 0.2129 | 0.7630 | 0.5501 |
+| TabPFN v2 | **0.7973** | **0.6272** | 0.6959 | **0.3000** | **0.4089** | 0.7615 | **0.5614** |
+| Random Forest | 0.7093 | 0.5617 | 0.3571 | 0.2778 | 0.3095 | 0.6778 | 0.4049 |
+
+## 6.1 Results Interpretation
+
+TabPFN v2 achieved the highest mean accuracy, balanced accuracy, F1-score and Average Precision.
+
+Logistic Regression achieved the highest mean precision and ROC-AUC.
+
+Random Forest produced lower mean performance across most evaluation metrics.
+
+However, TabPFN v2 achieved a mean recall of only 0.3000. This indicates that a substantial proportion of actual positive cases were not identified.
+
+The results demonstrate that the highest accuracy does not necessarily indicate the best performance across all classification metrics.
+
+## 6.2 Experimental Variability
+
+The standard deviation values were examined across the ten experimental seeds.
+
+| Model | Accuracy | Balanced Accuracy | Precision | Recall | F1-score | ROC-AUC | Average Precision |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Logistic Regression | 0.0169 | 0.0316 | 0.2240 | 0.0644 | 0.0956 | 0.0398 | 0.0739 |
+| TabPFN v2 | 0.0265 | 0.0446 | 0.1637 | 0.0951 | 0.1044 | 0.0361 | 0.0533 |
+| Random Forest | 0.0265 | 0.0418 | 0.0785 | 0.0907 | 0.0858 | 0.0519 | 0.0570 |
+
+The results show that no single model had the lowest standard deviation across all metrics.
+
+## 6.3 Confusion Matrix Analysis
+
+Aggregated prediction counts across the ten experimental seeds:
+
+| Model | True Negatives | False Positives | False Negatives | True Positives |
 |---|---:|---:|---:|---:|
-| TabPFN v2 | 78.74% | 61.32% | 76.21% | 28.09% |
-| Logistic Regression | 77.14% | 54.67% | 75.37% | 11.80% |
-| Random Forest | 75.27% | 60.45% | 68.72% | 32.12% |
+| TabPFN v2 | 544 | 26 | 126 | 54 |
+| Logistic Regression | 562 | 8 | 157 | 23 |
+| Random Forest | 482 | 88 | 130 | 50 |
 
-TabPFN v2 achieved the highest accuracy, balanced accuracy, and ROC-AUC among the evaluated models.
+TabPFN v2 identified the highest number of positive cases among the three models.
 
-Random Forest achieved the highest Class 2 recall, while Logistic Regression showed the lowest minority-class recall.
+Logistic Regression produced the fewest false positives but also missed the highest number of positive cases.
 
-### 5.6 Classification Threshold Analysis
+Random Forest produced the highest number of false positives.
 
-Different classification thresholds were evaluated to understand their effect on Class 2 prediction.
+These findings illustrate the trade-off between identifying positive cases and avoiding false positive predictions.
 
-| Threshold | Class 2 Precision | Class 2 Recall | Class 2 F1-score |
-|---:|---:|---:|---:|
-| 0.3 | 49.25% | 55.62% | 52.24% |
-| 0.4 | 59.70% | 44.94% | 51.28% |
-| 0.5 | 61.73% | 28.09% | 38.61% |
-| 0.6 | 68.57% | 13.48% | 22.54% |
-| 0.7 | 57.14% | 4.49% | 8.33% |
+The confusion matrix counts represent aggregated prediction records across ten seeds, not unique observations.
 
-A threshold of 0.3 achieved the highest Class 2 recall and F1-score among the tested thresholds.
+---
 
-Reducing the threshold improved minority-class detection, although it involved a trade-off in precision.
+# 7. Results: Independent Experiment
 
-This threshold analysis is exploratory because the same evaluation folds were used for threshold comparison. An independent validation procedure would be needed to establish a generalizable threshold.
+The independent experiment evaluates TabPFN v2, Logistic Regression and Random Forest using the Online Shoppers Purchasing Intention dataset.
 
-## 6. Independent Experiment
+The following table presents the mean performance across three training-sample experiments.
 
-### 6.1 Dataset Description
+| Model | Accuracy | Balanced Accuracy | Precision | Recall | F1-score | ROC-AUC | Average Precision |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Logistic Regression | 0.8390 | **0.7918** | 0.4834 | **0.7237** | 0.5796 | 0.8815 | 0.6242 |
+| Random Forest | 0.8824 | 0.6666 | **0.7487** | 0.3546 | 0.4772 | 0.9063 | 0.6670 |
+| TabPFN v2 | **0.9000** | 0.7758 | 0.7081 | 0.5961 | **0.6458** | **0.9274** | **0.7240** |
 
-The independent experiment uses the Online Shoppers Purchasing Intention dataset.
+## 7.1 Results Interpretation
 
-This dataset is used to evaluate model performance on a different tabular classification problem.
+TabPFN v2 achieved the highest mean accuracy, F1-score, ROC-AUC and Average Precision.
 
-The experiment compares TabPFN v2 with Logistic Regression and Random Forest.
+Logistic Regression achieved the highest mean recall and balanced accuracy, indicating stronger identification of positive purchase sessions.
 
-### 6.2 Model Performance Comparison
+Random Forest achieved the highest mean precision but had lower recall.
 
-| Model | Accuracy | Balanced Accuracy | Precision | Recall | F1-score | ROC-AUC |
-|---|---:|---:|---:|---:|---:|---:|
-| TabPFN v2 | 90.93% | 80.64% | 69.32% | 66.20% | 67.72% | 93.06% |
-| Logistic Regression | 84.90% | 80.40% | 48.35% | 74.08% | 58.51% | 88.25% |
-| Random Forest | 89.84% | 71.21% | 74.07% | 45.07% | 56.04% | 90.50% |
+TabPFN v2 demonstrated a strong balance between precision and recall, as reflected by its highest mean F1-score.
 
-TabPFN v2 achieved the highest accuracy, balanced accuracy, F1-score, and ROC-AUC.
+## 7.2 Experimental Variability
 
-Logistic Regression achieved the highest recall, while Random Forest achieved the highest precision.
+The standard deviation values across the three training-sample experiments are:
 
-### 6.3 Repeated Experiment Analysis
+| Model | Accuracy | Balanced Accuracy | Precision | Recall | F1-score | ROC-AUC | Average Precision |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Logistic Regression | 0.0087 | 0.0108 | 0.0045 | 0.0154 | 0.0066 | 0.0112 | 0.0203 |
+| Random Forest | 0.0139 | 0.0401 | 0.0129 | 0.0845 | 0.0740 | 0.0014 | 0.0171 |
+| TabPFN v2 | 0.0081 | 0.0266 | 0.0187 | 0.0575 | 0.0272 | 0.0035 | 0.0125 |
 
-Repeated experiments were conducted to investigate model consistency.
+Logistic Regression showed relatively low variation across most metrics.
 
-The mean and standard deviation of the evaluation metrics were calculated.
+TabPFN v2 showed low variation in accuracy, ROC-AUC and Average Precision.
 
-| Model | Mean Accuracy | Mean Balanced Accuracy | Mean F1-score | Mean ROC-AUC | Mean Average Precision |
-|---|---:|---:|---:|---:|---:|
-| Logistic Regression | 83.90% | 79.18% | 57.96% | 88.15% | 62.42% |
-| Random Forest | 88.24% | 66.66% | 47.72% | 90.63% | 66.70% |
-| TabPFN v2 | 90.00% | 77.58% | 64.58% | 92.74% | 72.40% |
+Random Forest showed higher variation in recall and F1-score.
 
-TabPFN v2 achieved the highest mean accuracy, F1-score, ROC-AUC, and Average Precision.
+**Interpretation limitation:** These standard deviations describe variation across training-sample experiments using the same outer test split. They do not measure variation across independent test datasets.
 
-Logistic Regression achieved the highest mean balanced accuracy and recall.
+---
 
-The standard deviation of TabPFN v2 accuracy was approximately 0.0081, while its ROC-AUC standard deviation was approximately 0.0035.
+# 8. Cross-Experiment Discussion
 
-These results indicate relatively consistent performance across the repeated runs.
+The two experiments provide different perspectives on the classification performance of TabPFN v2.
 
-## 7. Performance Visualizations
+In the paper-aligned experiment, TabPFN v2 achieved the highest mean accuracy, balanced accuracy, F1-score and Average Precision.
 
-The following visualizations were generated as part of the experimental analysis:
+In the independent experiment, TabPFN v2 achieved the highest mean accuracy, F1-score, ROC-AUC and Average Precision.
 
-1. Original Reproduction Model Comparison.
-2. Independent Experiment Model Comparison.
-3. Original Reproduction Threshold Analysis.
+However, Logistic Regression achieved higher recall and balanced accuracy in the independent experiment.
 
-These visualizations help explain the differences in model performance and the effect of classification thresholds.
+These findings suggest that TabPFN v2 can be competitive with traditional machine learning algorithms in the evaluated settings.
 
-## 8. Findings and Discussion
+The experiments also demonstrate why evaluating classification models using multiple metrics is important.
 
-### 8.1 Original Reproduction
+The results from the two experiments should not be treated as a direct performance comparison because the datasets, experimental configurations and evaluation procedures differ.
 
-TabPFN v2 achieved competitive results on the Blood Transfusion Service Center dataset.
+---
 
-It outperformed the baseline models in accuracy, balanced accuracy, and ROC-AUC.
+# 9. Limitations
 
-However, Class 2 recall remained relatively low, indicating difficulty in detecting minority-class samples.
+The project has several limitations.
 
-Threshold analysis demonstrated that reducing the classification threshold improved Class 2 recall.
+1. **Limited datasets:** Only two classification datasets were examined.
 
-### 8.2 Independent Experiment
+2. **Methodological adaptation:** The paper-aligned experiment implements selected aspects of the original TabPFN research rather than reproducing the complete paper.
 
-In the Online Shoppers Purchasing Intention experiment, TabPFN v2 demonstrated strong predictive performance.
+3. **Class imbalance:** Both classification tasks involve imbalanced target distributions, which influence classification metrics.
 
-It achieved the highest accuracy, F1-score, and ROC-AUC in the model comparison.
+4. **Limited repetitions:** The paper-aligned experiment uses ten seeds, while the independent experiment uses three training-sample experiments.
 
-Repeated experiments also indicated relatively consistent performance.
+5. **Fixed test split:** The independent experiment uses the same outer test split across its three training-sample experiments.
 
-### 8.3 Overall Discussion
+6. **Training sample restriction:** The independent experiment uses a subset of the available training data to manage computational requirements.
 
-The experiments demonstrate that TabPFN v2 can provide competitive performance across different tabular classification tasks.
+7. **Computational constraints:** The experiments use specific model configurations and a limited computational setup.
 
-However, the best-performing metric varied across models. For example, Logistic Regression achieved higher recall in the independent experiment, while Random Forest achieved higher Class 2 recall in the original reproduction.
+8. **Generalization:** The findings may not generalize to other datasets, domains or experimental configurations.
 
-Therefore, model selection should consider the specific requirements of a classification task rather than relying only on accuracy.
+---
 
-The two experiments should be interpreted separately because they use different datasets and evaluation procedures.
+# 10. Future Work
 
-## 9. Limitations
+The following directions could strengthen and extend this research:
 
-The project has the following limitations:
+- Evaluate TabPFN v2 on additional classification datasets.
+- Conduct experiments using multiple independent train-test splits.
+- Increase the number of repeated experiments.
+- Investigate classification threshold selection.
+- Study model performance under different levels of class imbalance.
+- Explore computational efficiency and scalability.
+- Evaluate additional machine learning algorithms.
+- Investigate the impact of different training sample sizes.
 
-1. Only two datasets were evaluated.
-2. The original reproduction does not exactly follow the evaluation protocol described in the research paper.
-3. Only three classification models were compared.
-4. The Blood Transfusion dataset contains class imbalance.
-5. Threshold analysis used the same evaluation folds and should be considered exploratory.
-6. CPU-based experimentation limited computational flexibility.
-7. The experiments do not establish that TabPFN will outperform traditional models on every dataset.
+---
 
-## 10. Future Work
+# 11. Conclusion
 
-Future improvements may include:
+This project investigated TabPFN v2 through a paper-aligned experiment and an independent classification experiment.
 
-1. Evaluating TabPFN v2 on additional tabular datasets.
-2. Including more traditional machine learning algorithms.
-3. Exploring hyperparameter optimization.
-4. Investigating class imbalance handling techniques.
-5. Performing independent threshold validation.
-6. Comparing computational efficiency and prediction time.
-7. Following the original research paper's evaluation protocol more closely.
-8. Investigating the generalization performance of TabPFN across different domains.
+The paper-aligned experiment evaluated TabPFN v2 using selected aspects of the original research methodology on the Blood Transfusion Service Center dataset.
 
-## 11. Conclusion
+The independent experiment evaluated TabPFN v2 on the Online Shoppers Purchasing Intention dataset and compared its performance with Logistic Regression and Random Forest.
 
-This project investigated TabPFN v2 through an original reproduction experiment and an independent experiment.
+Across both experiments, TabPFN v2 achieved competitive results and obtained the highest mean F1-score among the evaluated models.
 
-The original reproduction demonstrated competitive performance on the Blood Transfusion Service Center dataset, while the independent experiment showed strong predictive performance on the Online Shoppers Purchasing Intention dataset.
+However, the experiments also showed that different models performed better on different evaluation metrics.
 
-The comparison with Logistic Regression and Random Forest highlighted the strengths and limitations of different classification approaches.
+The study highlights the importance of experimental design, repeated evaluation, multiple classification metrics and careful interpretation of model performance.
 
-Overall, the study provides practical insights into the application of tabular foundation models and demonstrates the importance of using multiple evaluation metrics, repeated experiments, and appropriate validation procedures.
+Overall, this project provided practical experience in research methodology, machine learning experimentation, model evaluation, result analysis and the identification of research limitations.
 
-## References
+---
 
-1. Hollmann, N. et al. *Accurate predictions on small data with a tabular foundation model*. Nature (2025).
-2. OpenML. Blood Transfusion Service Center dataset, dataset ID 1464.
-3. OpenML. Evaluation task ID 359955.
-4. Online Shoppers Purchasing Intention dataset.
-5. Scikit-learn documentation.
-6. TabPFN documentation and implementation resources.
+# 12. References
+
+1. Hollmann, N., Müller, S., Eggensperger, K., and Hutter, F. (2023). *TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second.* International Conference on Learning Representations (ICLR).  
+   https://arxiv.org/abs/2207.01848
+
+2. UCI Machine Learning Repository. *Blood Transfusion Service Center Data Set.*
+
+3. UCI Machine Learning Repository. *Online Shoppers Purchasing Intention Dataset.*  
+   https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset
+
+4. Prior Labs. *TabPFN Official Implementation.*  
+   https://github.com/PriorLabs/TabPFN
+
+---
+
+**End of Research Report**
