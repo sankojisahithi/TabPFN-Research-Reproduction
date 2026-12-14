@@ -1,0 +1,36 @@
+{
+    "Dataset": "Blood Transfusion Service Center",
+    "OpenML Dataset ID": 1464,
+    "Model": "TabPFN v2",
+    "Comparison Models": [
+        "Logistic Regression",
+        "Random Forest"
+    ],
+    "Number of Repetitions": 10,
+    "Training Proportion": 0.9,
+    "Testing Proportion": 0.1,
+    "Random Seeds": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+    ],
+    "Split Strategy": "Stratified random train-test splits",
+    "Device": "cpu",
+    "Baseline Hyperparameter Tuning": "Not performed",
+    "Evaluation": [
+        "Accuracy",
+        "Balanced Accuracy",
+        "Precision",
+        "Recall",
+        "F1 Score",
+        "ROC-AUC",
+        "Average Precision"
+    ]
+}

@@ -1,122 +1,105 @@
-TabPFN Research Notes
+# TabPFN Research Notes
 
-1. Research Paper Information
+## 1. Research Paper Information
 
-- Title: Accurate predictions on small data with a tabular foundation model
-- Model: TabPFN
-- Publication: Nature, 2025
-- Research Area: Machine Learning – Tabular Foundation Models
-- DOI: 10.1038/s41586-024-08328-6
-- Paper: https://www.nature.com/articles/s41586-024-08328-6
+- **Title:** Accurate predictions on small data with a tabular foundation model
+- **Authors:** Noah Hollmann, Samuel Müller, Lennart Purucker and co-authors
+- **Model:** TabPFN
+- **Publication:** Nature, 2025
+- **Volume:** 637, pages 319–326
+- **DOI:** 10.1038/s41586-024-08328-6
+- **Research Area:** Machine Learning – Tabular Foundation Models
+- **Paper:** https://www.nature.com/articles/s41586-024-08328-6
 
-2. Research Objective
+## 2. Research Background
 
-To study the TabPFN tabular foundation model and conduct an independent experimental evaluation inspired by the original research paper.
+Traditional machine learning algorithms, including tree-based models, have been widely used for tabular classification tasks.
 
-The project investigates its classification performance and compares it with traditional machine learning algorithms.
+The paper introduces TabPFN (Tabular Prior-data Fitted Network), a foundation model designed to make predictions on small and medium-sized tabular datasets using in-context learning.
 
-3. Dataset Information
+## 3. Research Objective
 
-- Dataset: Blood Transfusion Service Center
-- Source: OpenML
-- Dataset ID: 1464
-- OpenML Task ID: 359955
-- Samples: 748
-- Input Features: 4
-- Classes: 2
-- Domain: Healthcare
+The objective of this project is to study the TabPFN research paper, reproduce a selected part of its experimental methodology, and conduct an additional independent experiment.
 
-The dataset contains 570 samples from Class 1 and 178 samples from Class 2.
+The project aims to:
 
-4. Dataset Exploration
+- Understand the TabPFN architecture and its approach to tabular learning.
+- Implement and evaluate a selected paper benchmark.
+- Compare experimental results with the published findings.
+- Conduct an independent experiment using additional machine learning models.
+- Analyze performance, limitations and possible sources of variation.
 
-The notebook includes:
+## 4. Original Paper's Experimental Methodology
 
-- Dataset dimensions and feature names.
-- Data types and descriptive statistics.
-- Missing-value analysis.
-- Duplicate-record analysis.
-- Target-variable inspection.
-- Class distribution visualization.
-- Feature correlation analysis.
-- Feature distribution analysis.
-- Outlier inspection.
-- Class-wise feature statistics.
+According to the published paper, its quantitative classification evaluation includes:
 
-5. Experimental Methodology
+- 29 classification datasets.
+- Datasets with up to 10,000 samples, 500 features and 10 classes.
+- 10 repetitions using different random seeds and train-test splits.
+- 90% training data and 10% testing data.
+- Shared OpenML-defined splits across evaluated methods.
+- ROC-AUC and accuracy as the main classification metrics.
+- Random-search hyperparameter tuning using five-fold cross-validation for the compared methods.
 
-The experiment uses the predefined 10-fold cross-validation splits from OpenML Task 359955.
+The complete published benchmark covers multiple datasets and algorithms. This project will focus on reproducing a selected part rather than claiming to reproduce the entire benchmark.
 
-Each fold uses separate training and testing samples.
+## 5. TabPFN Model and Inference
 
-The implementation evaluates TabPFN v2 using the authors' classifier implementation and a local model checkpoint.
+TabPFN uses a Transformer-based architecture with in-context learning.
 
-6. Models Compared
+The model receives training and test samples together during inference and predicts the labels of unseen samples.
 
-1. TabPFN v2
-2. Logistic Regression
-3. Random Forest
+The paper also describes an ensemble-based inference procedure involving different data preprocessing and prediction postprocessing configurations.
 
-Logistic Regression uses StandardScaler preprocessing.
+The exact model version and inference configuration used in this project must be documented separately and verified against the selected paper experiment.
 
-Random Forest uses 200 estimators.
+## 6. Original Paper's Evaluation
 
-TabPFN uses the v2 classifier with four estimators.
+The paper compares TabPFN with traditional machine learning methods, including:
 
-7. Evaluation Metrics
+- Random Forest
+- XGBoost
+- CatBoost
+- LightGBM
+- Logistic and other linear models
+- Support Vector Machines
+- Multi-layer Perceptrons
 
-The experiment considers:
+For classification, ROC-AUC and accuracy are among the principal evaluation metrics.
 
-- Accuracy
-- Balanced Accuracy
-- ROC-AUC
-- Precision
-- Recall
-- F1-score
+## 7. Project Experimental Components
 
-Additional analyses investigate class-wise performance and classification thresholds.
+This project contains two main experimental components:
 
-8. Experimental Findings
+### A. Paper Reproduction
 
-According to the notebook's reported results:
+A selected experiment based on the original paper's methodology.
 
-- TabPFN achieved 78.74% accuracy.
-- TabPFN achieved 61.33% pooled balanced accuracy.
-- TabPFN achieved 0.7565 pooled ROC-AUC.
-- Random Forest achieved 32% Class 2 recall.
-- TabPFN achieved a Class 2 F1-score of approximately 0.39.
+The implementation will document:
 
-TabPFN performed strongly across most reported metrics, while Random Forest achieved better minority-class recall.
+- Selected benchmark dataset and OpenML task.
+- Original train-test split definitions.
+- Model version and configuration.
+- Baseline models.
+- Evaluation metrics.
+- Comparison with published results.
 
-9. Classification Threshold Analysis
+### B. Independent Experiment
 
-The notebook investigates thresholds of 0.3, 0.4, 0.5, 0.6 and 0.7.
+An additional experiment designed to investigate TabPFN's classification performance on a selected dataset and compare it with traditional machine learning algorithms.
 
-The reported results indicate that lowering the threshold to 0.3 increased Class 2 recall to 0.556.
+This experiment is separate from the paper reproduction and will have its own methodology and findings.
 
-However, this analysis is exploratory because the thresholds were evaluated on the same test folds.
+## 8. Research Scope and Limitations
 
-10. Research Limitations
+This project does not aim to reproduce the complete published benchmark.
 
-- Only one dataset was evaluated.
-- The OpenML 10-fold protocol differs from the paper's reported 10 repetitions of 90/10 evaluation.
-- The exact original benchmark configuration has not been confirmed.
-- Minority-class detection remains challenging.
-- Threshold selection requires independent validation.
-- The experiment does not reproduce the paper's complete benchmark.
+The reproduction component will focus on a selected experiment, and any differences from the original paper's methodology will be explicitly documented.
 
-11. Research Scope
+Results from the independent experiment will not be presented as results from the original paper.
 
-This project is an independent experimental study inspired by the TabPFN research paper.
+## 9. Primary Reference
 
-It evaluates TabPFN v2 against traditional machine learning models using the Blood Transfusion Service Center dataset.
+Hollmann, N., Müller, S., Purucker, L., et al. (2025). Accurate predictions on small data with a tabular foundation model. *Nature, 637*, 319–326.
 
-It should not be represented as an exact reproduction of the complete published benchmark.
-
-12. Conclusion
-
-The experiment demonstrates the practical application of TabPFN v2 to tabular classification and provides a comparison with Logistic Regression and Random Forest.
-
-The findings highlight the importance of evaluating multiple classification metrics, particularly when dealing with imbalanced datasets.
-
-Further experiments using the exact original benchmark configuration and additional datasets would be required for a closer reproduction of the published research.
+https://doi.org/10.1038/s41586-024-08328-6
